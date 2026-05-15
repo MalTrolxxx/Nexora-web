@@ -1,0 +1,76 @@
+<section class="productos-wrap">
+  <div class="container">
+
+    <div class="section-header">
+      <h2 class="section-title">Catálogo</h2>
+      <p class="section-sub">Explora nuestra colección completa</p>
+    </div>
+
+    <div class="filters-bar">
+      <div class="search-wrap">
+        <i class="bi bi-search search-icon"></i>
+        <input
+          type="text"
+          class="glass-input"
+          placeholder="Buscar productos..."
+          [(ngModel)]="busqueda"
+          (input)="paginaActual = 1; filtrar()">
+      </div>
+
+      <div class="categories-scroll">
+        @for (cat of categorias; track cat) {
+          <button
+            class="cat-pill"
+            [class.active]="categoriaSeleccionada === cat"
+            (click)="seleccionarCategoria(cat)">
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="result-count">{{ productosFiltrados.length }} productos encontrados</p>
+
+    <div class="products-grid">
+      @if (productosFiltrados.length === 0) {
+        <div class="empty-state">
+          <span class="empty-emoji">😕</span>
+          <h4 class="empty-title">No se encontraron productos</h4>
+          <p class="empty-sub">Intenta con otro término de búsqueda</p>
+        </div>
+      } @else {
+        @for (producto of productosVisibles; track producto.id; let i = $index) {
+          <div class="product-card" [class.dark]="i % 4 === 1 || i % 4 === 2">
+            <div class="card-content">
+              <span class="cat-badge">{{ producto.categoria }}</span>
+              <h3 class="card-title">{{ producto.nombre }}</h3>
+              <p class="card-text">{{ producto.descripcion }}</p>
+            </div>
+            <div class="card-price-row">
+              <div class="price">${{ producto.precio }}</div>
+              <button (click)="agregarAlCarrito(producto)" class="btn-comprar">
+                <i class="bi bi-bag-plus"></i> Comprar
+              </button>
+            </div>
+            <div class="card-img-wrap">
+              <img [src]="producto.imagen"
+                   [alt]="producto.nombre"
+                   loading="lazy"
+                   (error)="onImageError($event)">
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    @if (hayMas) {
+      <div class="load-more-wrap">
+        <button class="btn-load-more" (click)="cargarMas()">
+          Cargar más productos
+          <i class="bi bi-arrow-down"></i>
+        </button>
+      </div>
+    }
+
+  </div>
+</section>

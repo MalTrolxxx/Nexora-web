@@ -1,0 +1,75 @@
+<section class="contacto-wrap">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="contacto-eyebrow">Estamos para ti</p>
+      <h2 class="contacto-title">Contáctanos <span class="accent">hoy</span></h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="info-card">
+          <div class="info-item">
+            <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h6 class="info-label">Ubicación</h6>
+              <p class="info-text">Tianguis Central, Local 47</p>
+              <p class="info-text">Tlalnepantla, Estado de México</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><i class="bi bi-whatsapp"></i></div>
+            <div>
+              <h6 class="info-label">WhatsApp</h6>
+              <p class="info-text">+52 56 1743 3222</p>
+              <p class="info-text">+52 55 3315 3307</p>
+              <p class="info-detail">Lunes a sábado, 7:00 am - 11:00 pm</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6 class="info-label">Horario</h6>
+              <p class="info-text">Lun — Sáb: 9:00 - 20:00</p>
+              <p class="info-text">Domingos: 10:00 - 17:00</p>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.instagram.com/elbuentianguis" target="_blank" class="social-btn" title="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/marketplace/item/945954688045469/" target="_blank" class="social-btn" title="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://wa.me/c/5215533153307" target="_blank" class="social-btn whatsapp" title="WhatsApp">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-card">
+          <h5 class="form-title">Envíanos un mensaje</h5>
+          <p class="form-sub">Te responderemos por WhatsApp lo antes posible</p>
+
+          <div class="form-group">
+            <label class="form-label">Tu nombre</label>
+            <input type="text" class="glass-input" placeholder="¿Cómo te llamas?" [(ngModel)]="nombre">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mensaje</label>
+            <textarea class="glass-input textarea" placeholder="¿En qué te podemos ayudar?" [(ngModel)]="mensaje" rows="4"></textarea>
+          </div>
+
+          <button class="btn-enviar" (click)="enviarWhatsApp()">
+            <i class="bi bi-whatsapp"></i> Enviar por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

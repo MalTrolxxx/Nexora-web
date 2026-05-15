@@ -1,0 +1,116 @@
+:host { display: block; }
+
+.acerca-wrap { padding: 80px 0 72px; }
+
+.acerca-eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(0, 68, 204, 0.5);
+  margin-bottom: 8px;
+}
+
+.acerca-title {
+  font-size: 52px;
+  font-weight: 800;
+  color: #0a1428;
+  letter-spacing: -2px;
+  line-height: 1.06;
+  .accent { color: #0044cc; }
+}
+
+.acerca-text {
+  font-size: 16px;
+  color: rgba(10, 20, 40, 0.7);
+  line-height: 1.75;
+  margin-bottom: 14px;
+  text-align: justify;
+  .bold { font-weight: 700; color: #0a1428; }
+}
+
+.beneficio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 0.5px solid rgba(220, 220, 220, 0.5);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 24px rgba(0, 68, 204, 0.1);
+  }
+}
+
+.beneficio-icon {
+  font-size: 22px;
+  color: #0044cc;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.beneficio-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0a1428;
+  margin-bottom: 3px;
+}
+
+.beneficio-desc {
+  font-size: 13px;
+  color: rgba(10, 20, 40, 0.45);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.stat-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 0.5px solid rgba(220, 220, 220, 0.6);
+  border-radius: 22px;
+  padding: 32px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 200px;
+  justify-content: center;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 68, 204, 0.12); }
+
+  &.dark {
+    background: rgba(15, 30, 60, 0.82);
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    .stat-num { color: #7ec8ff; }
+    .stat-lbl { color: rgba(255, 255, 255, 0.38); }
+    &:hover { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); }
+  }
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0044cc;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: rgba(10, 20, 40, 0.4);
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .acerca-wrap { padding: 52px 0 48px; }
+  .acerca-title { font-size: 34px; }
+  .stat-glass { height: 160px; padding: 20px 14px; }
+  .stat-num { font-size: 24px; }
+}
